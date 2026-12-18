@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Duel — a three-lane card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main id="app">
+  <!-- Title screen -->
+  <section id="screen-title" class="screen">
+    <div class="title-lanterns" aria-hidden="true"><span>✦</span><span>▲</span><span>●</span><span>◆</span><span>✦</span></div>
+    <h1>Lanternfall Duel</h1>
+    <p class="tagline">A three-lane card duel under the festival lights</p>
+    <div class="howto">
+      <p><strong>Goal:</strong> bring the rival lantern-keeper from 20 life to 0 before your own lanterns go out.</p>
+      <p><strong>Play:</strong> click a card in your hand (or press 1–5), then click a lane (or press Q / W / E). Spells resolve at once. Press <strong>End Turn</strong> (Space) and the lanes fight left to right.</p>
+      <p><strong>Combos:</strong> a creature in its suit's lane gains +1 power ▲●◆. Two same-suit allies in one lane gain Harmony +1. Creatures in all three lanes light the Festival for 2 bonus damage.</p>
+      <p><strong>Read the rival:</strong> its plan is announced every round — block the lane it presses, race the lane it leaves open.</p>
+    </div>
+    <div class="difficulty" role="group" aria-label="Difficulty">
+      <button data-difficulty="relaxed">Relaxed · rival 16 life</button>
+      <button data-difficulty="standard" class="chosen">Standard · rival 20 life</button>
+      <button data-difficulty="fierce">Fierce · rival 24 life</button>
+    </div>
+    <button id="btn-start" class="big-button">Light the lanterns — start duel</button>
+    <p class="keys">Keyboard: 1–5 select card · Q/W/E choose lane · Space end turn · H help · M mute</p>
+  </section>
+
+  <!-- Battle screen -->
+  <section id="screen-battle" class="screen hidden">
+    <header id="hud">
+      <div class="hero rival-hero">
+        <span class="hero-name">✦ Rival Keeper</span>
+        <span class="life" id="rival-life">20</span>
+        <span class="hero-sub" id="rival-deck">deck 19</span>
+      </div>
+      <div id="rival-hand" aria-label="Rival hand"></div>
+      <div class="hud-mid">
+        <div id="round-label">Round 1</div>
+        <div id="intent">Rival plans: build up its lanes</div>
+        <div id="score-label">Lanterns lit: 0</div>
+      </div>
+    </header>
+
+    <div id="lanes" aria-label="Three lanes"></div>
+
+    <footer id="player-bar">
+      <div class="hero your-hero">
+        <span class="hero-name">✦ You</span>
+        <span class="life" id="your-life">20</span>
+        <span class="hero-sub" id="your-deck">deck 19</span>
+        <span class="energy" id="energy" title="Energy">⚡ 3/3</span>
+      </div>
+      <div id="hand" aria-label="Your hand"></div>
+      <div class="actions">
+        <button id="btn-end" class="big-button">End Turn ⏎</button>
+        <button id="btn-help" class="small-button">How to play (H)</button>
+        <button id="btn-mute" class="small-button">Sound: on (M)</button>
+      </div>
+    </footer>
+    <div id="log" aria-live="polite"></div>
+    <div id="toast" class="hidden"></div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen hidden">
+    <div class="title-lanterns" aria-hidden="true"><span>✦</span><span>▲</span><span>●</span><span>◆</span><span>✦</span></div>
+    <h1 id="end-title">Victory</h1>
+    <p class="tagline" id="end-text">Your lanterns outshine the rival's.</p>
+    <div class="end-stats" id="end-stats"></div>
+    <button id="btn-again" class="big-button">Duel again</button>
+    <button id="btn-title" class="small-button">Back to title</button>
+  </section>
+
+  <div id="help" class="hidden" role="dialog" aria-label="How to play">
+    <h2>How to play</h2>
+    <p>Each round you gain energy (3, growing to 8) and draw a card. Play creatures into the Ember ▲, Tide ● and Grove ◆ lanes, or cast spells. Then End Turn: the rival plays by its announced plan, and every lane fights at once, left to right.</p>
+    <p>Creatures strike the creature opposite them — Guards first — or the hero if their lane is open. Damage stays, so a wounded dragon is next round's easy trade.</p>
+    <p><strong>Affinity</strong> +1 power in the matching lane. <strong>Harmony</strong> +1 for same-suit lane-mates. <strong>Festival</strong> 2 bonus damage when you hold all three lanes. <strong>Ward</strong> absorbs one hit. Empty decks burn 1 life a draw.</p>
+    <button id="btn-help-close" class="big-button">Back to the duel</button>
+  </div>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
